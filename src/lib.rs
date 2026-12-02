@@ -428,7 +428,7 @@ impl PartialOrd<PartSolution> for usize {
                     Some(Ordering::Less)
                 }
             },
-            PartSolution::USize(other) => other.partial_cmp(self),
+            PartSolution::USize(other) => self.partial_cmp(&other),
             PartSolution::ISize(_)
             | PartSolution::String(_)
             | PartSolution::Vec(_)
@@ -441,7 +441,7 @@ impl PartialOrd<PartSolution> for usize {
 impl PartialOrd<PartSolution> for String {
     fn partial_cmp(&self, other: &PartSolution) -> Option<Ordering> {
         match *other {
-            PartSolution::String(ref s) => s.partial_cmp(self),
+            PartSolution::String(ref s) => self.partial_cmp(s),
             PartSolution::I32(_)
             | PartSolution::U32(_)
             | PartSolution::I64(_)
@@ -481,5 +481,34 @@ impl PartialOrd<PartSolution> for Vec<String> {
             | PartSolution::Manual
             | PartSolution::None => None,
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use std::cmp::Ordering;
+
+    use pretty_assertions::assert_eq;
+
+    use crate::PartSolution;
+
+    #[test]
+    fn usize_partial_cmp_compares_self_with_other() {
+        assert_eq!(
+            Some(Ordering::Less),
+            1_usize.partial_cmp(&PartSolution::USize(2))
+        );
+        assert_eq!(
+            Some(Ordering::Equal),
+            2_usize.partial_cmp(&PartSolution::USize(2))
+        );
+    }
+
+    #[test]
+    fn string_partial_cmp_compares_self_with_other() {
+        assert_eq!(
+            Some(Ordering::Less),
+            String::from("a").partial_cmp(&PartSolution::String(String::from("b")))
+        );
     }
 }

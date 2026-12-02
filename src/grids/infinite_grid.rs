@@ -32,7 +32,7 @@ impl<T> Index<usize> for InfiniteRow<T> {
     type Output = T;
 
     fn index(&self, index: usize) -> &Self::Output {
-        &self.0[index]
+        &self.0[index.rem_euclid(self.0.len())]
     }
 }
 
@@ -367,5 +367,13 @@ mod tests {
         .collect::<HashSet<_>>();
 
         assert_eq!(v, g.hvd_neighbors(0, 0));
+    }
+
+    #[test]
+    fn infinite_grid_usize_column_wraps() {
+        let g = InfiniteGrid::new(vec![vec!['a', 'b'], vec!['c', 'd']]);
+
+        assert_eq!('a', g[0_usize][2_usize]);
+        assert_eq!('d', g[3_usize][5_usize]);
     }
 }
