@@ -1,20 +1,29 @@
-[workspace]
-resolver = "3"
-members = ["crates/*"]
-
-[workspace.package]
+[package]
+name = "advent-of-code"
 version = "0.0.0-development"
 edition = "2024"
 rust-version = "1.100.1"
 authors = ["Kristof Mattei"]
-description = "Rust seed application"
+description = "Shared code for Advent of Code solutions"
 license = "MIT"
-categories = ["starter", "seed"]
-keywords = ["integrity", "seed", "starter", "docker", "release"]
-repository = "https://github.com/kristof-mattei/rust-seed"
-include = ["crates/**", "/LICENSE", "/LICENSE-*"]
+categories = ["algorithms"]
+keywords = ["advent-of-code"]
+repository = "https://github.com/kristof-mattei/advent-of-code"
+include = ["src/**", "tests/**", "/LICENSE", "/LICENSE-*"]
+publish = false
 
-[workspace.lints.clippy]
+[dependencies]
+hashbrown = { version = "0.17.2", default-features = false, features = [
+    "default-hasher",
+    "equivalent",
+    "inline-more",
+] }
+pretty_assertions = "1.4.1"
+
+[package.metadata.cargo-machete]
+ignored = []
+
+[lints.clippy]
 # don't stop from compiling / running
 all = "warn"
 cargo = "warn"
@@ -241,10 +250,11 @@ redundant_else = { level = "allow", priority = 127 }
 # this one causes confusion when combining variables (`foo`) and dereferenced variables (`foo.bar`). The latter cannot be inlined so we don't inline anything
 uninlined_format_args = { level = "allow", priority = 127 }
 
-[workspace.lints.rust]
+[lints.rust]
 ambiguous_negative_literals = { level = "deny", priority = 127 }
 closure_returning_async_block = { level = "deny", priority = 127 }
-dead_code_pub_in_binary = { level = "deny", priority = 127 }
+# No, flags public library items in `lib test` builds, https://github.com/rust-lang/rust/issues/159078
+# dead_code_pub_in_binary = { level = "deny", priority = 127 }
 deprecated_in_future = { level = "deny", priority = 127 }
 deref_into_dyn_supertrait = { level = "deny", priority = 127 }
 elided_lifetimes_in_paths = { level = "deny", priority = 127 }

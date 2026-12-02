@@ -7,7 +7,8 @@ buildcache
 cinstrument
 cliffignore
 ctarget
-cttc
+deque
+docsrs
 dorny
 endfor
 endmacro
@@ -19,12 +20,10 @@ kjanat
 kristof
 lintian
 mattei
-mimalloc
 mkhl
 monomorphization
 multiplatform
 nextest
-oneline
 oras
 pathbuf
 pkgs
@@ -37,7 +36,7 @@ rawfile
 retag
 retagging
 retags
-rhysd
+rustdocflags
 rustflags
 samply
 sccache
@@ -61,3 +60,4 @@ unseparated
 usernamehw
 vadimcn
 zizmor
+zizmor's

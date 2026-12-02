@@ -1,5 +1,5 @@
 {
-    "name": "rust-seed",
+    "name": "advent-of-code",
     "private": true,
     "type": "module",
     "scripts": {

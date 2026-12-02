@@ -1,24 +1,24 @@
-# Rust seed application
+# Advent of Code
 
-This is a framework for building Rust applications
+Shared code for the `advent-of-code-<year>` repositories.
 
-It supports:
+# Features
 
-- Building multi-platform images
-- Reusing images when merging in PRs to preserve provenance
-  - Support for tags like `pr-${PR_NUMBER}-latest` (last build on PR), `edge` (last build on `main`), `pr-${SHA_MAIN_HEAD}-${SHA_PR_HEAD}` (uniquely identifying the merge result of a PR)
-- Container attestation
-- Crate publishing
-- Release publishing
-  - Changelog curation through checkboxes in the release PR
-  - Crate publishing to crates.io
-  - Container re-tagging to `:latest`
+- `Parts` and `PartSolution`, the interface each day implements
+- `solution!`, which derives the day from the file name of `src/bin/<day>.rs` and generates `main`
+- `test_part_1!`, `test_part_2!`, `test_example_part_1!` and `test_example_part_2!`, which compare a part against `data/inputs/<day>.txt` or `data/examples/<day>.txt`
+- grids, binary trees, and readers for `data/inputs` and `data/examples`
 
-## TODO
+The `test_part_1!` and `test_part_2!` macros skip the comparison when `CI` is set, because puzzle inputs are not committed.
 
-- [ ] Remove old containers when the new one gets build for a PR?<br />
-      Or rely on a general weekly untagged cleanup?
-- [ ] Remove PR containers when PR closed<br />
+# Usage
+
+The crate is not published to crates.io, `advent-of-code` there is a different crate. Depend on this repository instead:
+
+```toml
+[dependencies]
+advent-of-code = { git = "https://github.com/kristof-mattei/advent-of-code" }
+```
 
 ## License
 

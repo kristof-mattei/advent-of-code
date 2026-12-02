@@ -336,6 +336,113 @@ jobs:
         run: |
           cargo semver-checks --baseline-root "${RUNNER_TEMP}/baseline"
 
+  cargo-msrv:
+    name: Cargo MSRV
+    runs-on: ubuntu-26.04
+    needs:
+      - changes
+    if: |
+      github.event_name == 'pull_request' &&
+      fromJSON(needs.changes.outputs.rust) == true
+    steps:
+      - *checkout
+
+      - name: Get MSRV from Cargo.toml
+        id: msrv
+        shell: bash
+        run: |
+          msrv=$(cargo metadata --format-version 1 --no-deps | jq '.packages[] | .rust_version' --raw-output)
+          echo "msrv=${msrv}" >> "${GITHUB_OUTPUT}"
+
+      - parallel:
+          - *set_up_mold
+
+          - name: Install MSRV toolchain
+            shell: bash
+            env:
+              MSRV: ${{ steps.msrv.outputs.msrv }}
+            run: |
+              rustup toolchain install "${MSRV}" --profile minimal
+
+          - *set_up_sccache
+
+      - name: Check with MSRV
+        shell: bash
+        env:
+          MSRV: ${{ steps.msrv.outputs.msrv }}
+          CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUSTFLAGS: ""
+        run: |
+          cargo "+${MSRV}" check --locked
+
+  cargo-minimal-versions:
+    name: Cargo minimal versions
+    runs-on: ubuntu-26.04
+    needs:
+      - changes
+    if: |
+      github.event_name == 'pull_request' &&
+      fromJSON(needs.changes.outputs.rust) == true
+    steps:
+      - *checkout
+
+      - parallel:
+          - *set_up_mold
+
+          - *set_up_toolchain
+
+          - *set_up_sccache
+
+      - name: Install nightly toolchain
+        shell: bash
+        run: |
+          rustup toolchain install nightly --profile minimal
+
+      - name: Resolve direct dependencies to their minimal versions
+        shell: bash
+        run: |
+          cargo +nightly update -Z direct-minimal-versions
+
+      - name: Check with minimal versions
+        shell: bash
+        run: |
+          # shellcheck disable=SC2086 # CARGO_FEATURES can hold more than one flag
+          cargo check ${CARGO_FEATURES} --all-targets --locked --workspace
+
+      - name: Test with minimal versions
+        shell: bash
+        run: |
+          # shellcheck disable=SC2086 # CARGO_FEATURES can hold more than one flag
+          cargo test ${CARGO_FEATURES} --all-targets --locked --workspace
+
+  cargo-docs:
+    name: Cargo docs (nightly)
+    runs-on: ubuntu-26.04
+    needs:
+      - changes
+    if: |
+      github.event_name == 'pull_request' &&
+      fromJSON(needs.changes.outputs.rust) == true
+    steps:
+      - *checkout
+
+      - parallel:
+          - *set_up_mold
+
+          - name: Install nightly toolchain
+            shell: bash
+            run: |
+              rustup toolchain install nightly --profile minimal
+
+          - *set_up_sccache
+
+      - name: Build docs
+        shell: bash
+        env:
+          RUSTDOCFLAGS: "--cfg docsrs --deny=warnings"
+        run: |
+          # shellcheck disable=SC2086 # CARGO_FEATURES can hold more than one flag
+          cargo +nightly doc ${CARGO_FEATURES} --locked --workspace --no-deps
+
   all-done:
     name: Rust All done
     # this is the job that should be marked as required on GitHub. It's the only one that'll reliably trigger
@@ -349,7 +456,10 @@ jobs:
       - changes
       - cargo-build
       - cargo-clippy-and-report
+      - cargo-docs
       - cargo-fmt
+      - cargo-minimal-versions
+      - cargo-msrv
       - cargo-semver-checks
       - cargo-semver-checks-baseline
       - cargo-test-and-report
