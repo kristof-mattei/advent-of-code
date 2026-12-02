@@ -188,10 +188,9 @@ where
         &self,
         predicate: P,
     ) -> Option<(usize, usize)> {
-        // The order here is incorrect, it goes by row by row, which is unexpected for xy (column by column)
-        for ((row_index, column_index), v) in self.grid.row_column_index_value_iter() {
+        for (xy, v) in XYValueIter::new(self.grid) {
             if predicate(v) {
-                return Some((row_index, column_index));
+                return Some(xy);
             }
         }
 
@@ -222,7 +221,7 @@ where
         if self.column_index < self.column_length {
             let old = (
                 (self.column_index, self.row_index),
-                &self.grid[self.column_index][self.row_index],
+                &self.grid[self.row_index][self.column_index],
             );
 
             // and go next
@@ -289,7 +288,7 @@ where
     type Item = ((usize, usize), &'g <G::GridRow as Index<usize>>::Output);
 
     fn next(&mut self) -> Option<Self::Item> {
-        if self.row_index < self.row_length {
+        if self.row_index < self.row_length && self.column_index < self.column_length {
             let old = (
                 (self.row_index, self.column_index),
                 &self.grid[self.row_index][self.column_index],

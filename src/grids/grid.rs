@@ -40,7 +40,7 @@ impl<T: Clone> Clone for Grid<T> {
 }
 
 impl<T> Grid<T> {
-    /// Builds a new grid.
+    /// Builds a new grid. An empty `data` builds an empty grid.
     ///
     /// # Errors
     /// When rows are not equal length.
@@ -53,7 +53,7 @@ impl<T> Grid<T> {
         }
 
         let rows = data.len();
-        let columns = data[0].len();
+        let columns = data.first().map_or_default(Vec::len);
 
         Ok(Self {
             data: data.into_iter().map(|r| Row(r)).collect(),
@@ -429,5 +429,54 @@ mod tests {
         .collect::<HashSet<_>>();
 
         assert_eq!(v, g.hvd_neighbors(0, 0));
+    }
+
+    #[test]
+    fn x_y_value_iter() {
+        let g = Grid::new(vec![vec!['a', 'b', 'c'], vec!['d', 'e', 'f']]).unwrap();
+
+        let values = g
+            .x_y_value_iter()
+            .map(|(xy, &value)| (xy, value))
+            .collect::<Vec<_>>();
+
+        assert_eq!(
+            vec![
+                ((0, 0), 'a'),
+                ((0, 1), 'd'),
+                ((1, 0), 'b'),
+                ((1, 1), 'e'),
+                ((2, 0), 'c'),
+                ((2, 1), 'f'),
+            ],
+            values
+        );
+    }
+
+    #[test]
+    fn x_y_value_iter_find() {
+        let g = Grid::new(vec![vec!['a', 'b'], vec!['c', 'd']]).unwrap();
+
+        assert_eq!(Some((1, 0)), g.x_y_value_iter().find(|&value| value == 'b'));
+        assert_eq!(
+            Some((0, 1)),
+            g.x_y_value_iter()
+                .find(|&value| value == 'b' || value == 'c')
+        );
+    }
+
+    #[test]
+    fn row_column_index_value_iter_zero_width() {
+        let g = Grid::<char>::new(vec![vec![], vec![]]).unwrap();
+
+        assert_eq!(None, g.row_column_index_value_iter().next());
+    }
+
+    #[test]
+    fn empty() {
+        let g = Grid::<char>::new(vec![]).unwrap();
+
+        assert_eq!(None, g.row_column_index_value_iter().next());
+        assert_eq!(None, g.x_y_value_iter().next());
     }
 }
