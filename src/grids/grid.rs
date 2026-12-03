@@ -9,8 +9,8 @@ use super::{
 
 pub struct Grid<T> {
     data: Vec<Row<T>>,
-    row_len: usize,
-    column_len: usize,
+    row_count: usize,
+    column_count: usize,
     // max_row: usize,
     // max_column: usize,
 }
@@ -33,8 +33,8 @@ impl<T: Clone> Clone for Grid<T> {
     fn clone(&self) -> Self {
         Self {
             data: self.data.clone(),
-            row_len: self.row_len,
-            column_len: self.column_len,
+            row_count: self.row_count,
+            column_count: self.column_count,
         }
     }
 }
@@ -57,8 +57,8 @@ impl<T> Grid<T> {
 
         Ok(Self {
             data: data.into_iter().map(|r| Row(r)).collect(),
-            row_len: rows,
-            column_len: columns,
+            row_count: rows,
+            column_count: columns,
             // max_row: rows - 1,
             // max_column: columns - 1,
         })
@@ -110,12 +110,12 @@ impl<T> GridIter for Grid<T> {
         &self.data
     }
 
-    fn get_row_length(&self) -> usize {
-        self.row_len
+    fn get_row_count(&self) -> usize {
+        self.row_count
     }
 
-    fn get_column_length(&self) -> usize {
-        self.column_len
+    fn get_column_count(&self) -> usize {
+        self.column_count
     }
 }
 
@@ -133,14 +133,14 @@ impl<T> Neighbors for Grid<T> {
         let down = {
             let down = row_index + 1;
 
-            (down < self.row_len).then_some(down)
+            (down < self.row_count).then_some(down)
         };
 
         let left = column_index.checked_sub(1);
         let right = {
             let right = column_index + 1;
 
-            (right < self.column_len).then_some(right)
+            (right < self.column_count).then_some(right)
         };
 
         if let Some(up) = up {
@@ -173,14 +173,14 @@ impl<T> Neighbors for Grid<T> {
         let down = {
             let down = row_index + 1;
 
-            (down < self.row_len).then_some(down)
+            (down < self.row_count).then_some(down)
         };
 
         let left = column_index.checked_sub(1);
         let right = {
             let right = column_index + 1;
 
-            (right < self.column_len).then_some(right)
+            (right < self.column_count).then_some(right)
         };
 
         if let Some(up) = up {
@@ -250,7 +250,11 @@ where
     T: std::fmt::Debug,
 {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        writeln!(f, "Rows: {}, Columns: {}", self.row_len, self.column_len)?;
+        writeln!(
+            f,
+            "Rows: {}, Columns: {}",
+            self.row_count, self.column_count
+        )?;
         for row in &self.data {
             for t in &row.0 {
                 write!(f, "{:?}", t)?;

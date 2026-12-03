@@ -53,8 +53,8 @@ impl<T> DerefMut for InfiniteRow<T> {
 
 pub struct InfiniteGrid<T> {
     data: Vec<InfiniteRow<T>>,
-    row_len: usize,
-    column_len: usize,
+    row_count: usize,
+    column_count: usize,
     // max_row: usize,
     // max_column: usize,
 }
@@ -77,8 +77,8 @@ impl<T: Clone> Clone for InfiniteGrid<T> {
     fn clone(&self) -> Self {
         Self {
             data: self.data.clone(),
-            row_len: self.row_len,
-            column_len: self.column_len,
+            row_count: self.row_count,
+            column_count: self.column_count,
         }
     }
 }
@@ -100,8 +100,8 @@ impl<T> InfiniteGrid<T> {
 
         Self {
             data: data.into_iter().map(|r| InfiniteRow(r)).collect(),
-            row_len: rows,
-            column_len: columns,
+            row_count: rows,
+            column_count: columns,
             // max_row: rows - 1,
             // max_column: columns - 1,
         }
@@ -115,12 +115,12 @@ impl<T> GridIter for InfiniteGrid<T> {
         &self.data
     }
 
-    fn get_row_length(&self) -> usize {
-        self.row_len
+    fn get_row_count(&self) -> usize {
+        self.row_count
     }
 
-    fn get_column_length(&self) -> usize {
-        self.column_len
+    fn get_column_count(&self) -> usize {
+        self.column_count
     }
 }
 
@@ -223,7 +223,11 @@ where
     T: std::fmt::Debug,
 {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        writeln!(f, "Rows: {}, Columns: {}", self.row_len, self.column_len)?;
+        writeln!(
+            f,
+            "Rows: {}, Columns: {}",
+            self.row_count, self.column_count
+        )?;
         for row in &self.data {
             for t in &row.0 {
                 write!(f, "{:?}", t)?;
@@ -240,7 +244,7 @@ impl<T> Index<usize> for InfiniteGrid<T> {
     type Output = InfiniteRow<T>;
 
     fn index(&self, index: usize) -> &Self::Output {
-        let row_index = index.rem_euclid(self.row_len);
+        let row_index = index.rem_euclid(self.row_count);
 
         &self.data[row_index]
     }
@@ -251,7 +255,7 @@ impl<T> Index<isize> for InfiniteGrid<T> {
 
     fn index(&self, index: isize) -> &Self::Output {
         let row_index = index
-            .rem_euclid(self.row_len.try_into().expect("row_count too large"))
+            .rem_euclid(self.row_count.try_into().expect("row_count too large"))
             .unsigned_abs();
 
         &self.data[row_index]

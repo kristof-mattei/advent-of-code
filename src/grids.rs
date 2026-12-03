@@ -83,8 +83,8 @@ pub trait GridIter {
     type GridRow;
 
     fn get_grid(&self) -> &Vec<Self::GridRow>;
-    fn get_row_length(&self) -> usize;
-    fn get_column_length(&self) -> usize;
+    fn get_row_count(&self) -> usize;
+    fn get_column_count(&self) -> usize;
 
     /// Iterates over the rows, from row 0 to the last row.
     fn row_iter(&'_ self) -> Iter<'_, Self::GridRow> {
@@ -143,7 +143,7 @@ impl GridIndex for isize {}
 pub struct XIter<'g, G> {
     grid: &'g G,
     column_index: usize,
-    column_length: usize,
+    column_count: usize,
 }
 
 impl<'g, G> Iterator for XIter<'g, G>
@@ -154,7 +154,7 @@ where
     type Item = Vec<&'g <G::GridRow as Index<usize>>::Output>;
 
     fn next(&mut self) -> Option<Self::Item> {
-        if self.column_index < self.column_length {
+        if self.column_index < self.column_count {
             let column = self
                 .grid
                 .get_grid()
@@ -176,7 +176,7 @@ impl<'g, G: GridIter> XIter<'g, G> {
         Self {
             grid,
             column_index: 0,
-            column_length: grid.get_column_length(),
+            column_count: grid.get_column_count(),
         }
     }
 }
@@ -188,9 +188,9 @@ impl<'g, G: GridIter> XIter<'g, G> {
 pub struct XYValueIter<'g, G> {
     grid: &'g G,
     row_index: usize,
-    row_length: usize,
+    row_count: usize,
     column_index: usize,
-    column_length: usize,
+    column_count: usize,
 }
 
 impl<G: GridIter> XYValueIter<'_, G>
@@ -217,9 +217,9 @@ impl<'g, G: GridIter> XYValueIter<'g, G> {
         Self {
             grid,
             row_index: 0,
-            row_length: grid.get_row_length(),
+            row_count: grid.get_row_count(),
             column_index: 0,
-            column_length: grid.get_column_length(),
+            column_count: grid.get_column_count(),
         }
     }
 }
@@ -232,14 +232,14 @@ where
     type Item = ((usize, usize), &'g <G::GridRow as Index<usize>>::Output);
 
     fn next(&mut self) -> Option<Self::Item> {
-        if self.column_index < self.column_length {
+        if self.column_index < self.column_count {
             let old = (
                 (self.column_index, self.row_index),
                 &self.grid[self.row_index][self.column_index],
             );
 
             // and go next
-            if self.row_index + 1 == self.row_length {
+            if self.row_index + 1 == self.row_count {
                 self.row_index = 0;
 
                 self.column_index += 1;
@@ -261,9 +261,9 @@ where
 pub struct RowColumnIndexValueIter<'g, G> {
     grid: &'g G,
     row_index: usize,
-    row_length: usize,
+    row_count: usize,
     column_index: usize,
-    column_length: usize,
+    column_count: usize,
 }
 
 impl<G: GridIter> RowColumnIndexValueIter<'_, G>
@@ -290,9 +290,9 @@ impl<'g, G: GridIter> RowColumnIndexValueIter<'g, G> {
         Self {
             grid,
             row_index: 0,
-            row_length: grid.get_row_length(),
+            row_count: grid.get_row_count(),
             column_index: 0,
-            column_length: grid.get_column_length(),
+            column_count: grid.get_column_count(),
         }
     }
 }
@@ -305,14 +305,14 @@ where
     type Item = ((usize, usize), &'g <G::GridRow as Index<usize>>::Output);
 
     fn next(&mut self) -> Option<Self::Item> {
-        if self.row_index < self.row_length && self.column_index < self.column_length {
+        if self.row_index < self.row_count && self.column_index < self.column_count {
             let old = (
                 (self.row_index, self.column_index),
                 &self.grid[self.row_index][self.column_index],
             );
 
             // and go next
-            if self.column_index + 1 == self.column_length {
+            if self.column_index + 1 == self.column_count {
                 self.column_index = 0;
 
                 self.row_index += 1;
