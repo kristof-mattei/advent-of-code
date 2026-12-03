@@ -12,7 +12,7 @@ repository:
   # description: description of repo
   # homepage: https://example.github.io/
   # Takes one comma-separated string, not a list.
-  # topics: github, probot
+  topics: advent-of-code
 
   private: false
   # Accepts `public` or `private`.
