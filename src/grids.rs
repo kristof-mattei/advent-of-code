@@ -86,14 +86,18 @@ pub trait GridIter {
     fn get_row_length(&self) -> usize;
     fn get_column_length(&self) -> usize;
 
+    /// Iterates over the rows, from row 0 to the last row.
     fn row_iter(&'_ self) -> Iter<'_, Self::GridRow> {
         self.get_grid().iter()
     }
 
+    /// Same as [`GridIter::row_iter`].
     fn y_iter(&'_ self) -> Iter<'_, Self::GridRow> {
         self.get_grid().iter()
     }
 
+    /// Iterates over the columns, from column 0 to the last column.
+    /// Each item is a `Vec` of the cells in one column, from row 0 to the last row.
     fn x_iter(&'_ self) -> XIter<'_, Self>
     where
         Self: Sized,
@@ -101,6 +105,7 @@ pub trait GridIter {
         XIter::new(self)
     }
 
+    /// Same as [`GridIter::x_iter`].
     fn column_iter(&'_ self) -> XIter<'_, Self>
     where
         Self: Sized,
@@ -108,6 +113,7 @@ pub trait GridIter {
         XIter::new(self)
     }
 
+    /// Iterates in row-major order: every column of row 0, then every column of row 1, and so on.
     fn row_column_index_value_iter(&'_ self) -> RowColumnIndexValueIter<'_, Self>
     where
         Self: Sized,
@@ -115,6 +121,8 @@ pub trait GridIter {
         RowColumnIndexValueIter::new(self)
     }
 
+    /// Iterates in column-major order: every row of column 0, then every row of column 1, and so on.
+    /// Yields `((x, y), value)`, where `x` is the column index and `y` is the row index.
     fn x_y_value_iter(&'_ self) -> XYValueIter<'_, Self>
     where
         Self: Sized,
@@ -128,6 +136,9 @@ pub trait GridIndex {}
 impl GridIndex for usize {}
 impl GridIndex for isize {}
 
+/// An iterator over the columns of a grid.
+///
+/// This struct is created by [`GridIter::x_iter`] and [`GridIter::column_iter`]. See their documentation for more.
 #[must_use]
 pub struct XIter<'g, G> {
     grid: &'g G,
@@ -170,6 +181,9 @@ impl<'g, G: GridIter> XIter<'g, G> {
     }
 }
 
+/// An iterator over the cells of a grid and their `(x, y)` coordinates.
+///
+/// This struct is created by [`GridIter::x_y_value_iter`]. See its documentation for more.
 #[must_use]
 pub struct XYValueIter<'g, G> {
     grid: &'g G,
@@ -240,6 +254,9 @@ where
     }
 }
 
+/// An iterator over the cells of a grid and their `(row, column)` indices.
+///
+/// This struct is created by [`GridIter::row_column_index_value_iter`]. See its documentation for more.
 #[must_use]
 pub struct RowColumnIndexValueIter<'g, G> {
     grid: &'g G,
