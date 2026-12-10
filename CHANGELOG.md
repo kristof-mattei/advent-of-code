@@ -1,9 +1,22 @@
 <!-- header goes here -->
+## [0.0.2](https://github.com/kristof-mattei/advent-of-code/compare/v0.0.1..v0.0.2) - 2026-12-10
+
+### 🐛 Bug Fixes
+
+- *(deps)* Replace `mimalloc` with `mimalloc3` for mimalloc v3.7.2 by [Kristof Mattei](https://github.com/kristof-mattei) in [#32](https://github.com/kristof-mattei/advent-of-code/pull/32) ([`5d30aa7`](https://github.com/kristof-mattei/advent-of-code/commit/5d30aa7fd402d0a444607aec3e1ce92bd0910494))
+
+### ⚙️ Miscellaneous Tasks
+
+- *(release)* Link the PR of each changelog and ballot entry by [Kristof Mattei](https://github.com/kristof-mattei) in [#32](https://github.com/kristof-mattei/advent-of-code/pull/32) ([`b78e86e`](https://github.com/kristof-mattei/advent-of-code/commit/b78e86ebb16c5a85983e409c85feea6013321731))
+- *(release)* Request only the PR number of each commit by [Kristof Mattei](https://github.com/kristof-mattei) in [#33](https://github.com/kristof-mattei/advent-of-code/pull/33) ([`45ea4f0`](https://github.com/kristof-mattei/advent-of-code/commit/45ea4f095cdb715e6eca49f173054c6b7e15073c))
+- *(release)* Batch the PR number lookups with `xargs` by [Kristof Mattei](https://github.com/kristof-mattei) in [#34](https://github.com/kristof-mattei/advent-of-code/pull/34) ([`babe4b5`](https://github.com/kristof-mattei/advent-of-code/commit/babe4b544bd67bda439d527d1bcf5fa1708e877f))
+- Newline by [Kristof Mattei](https://github.com/kristof-mattei) in [#32](https://github.com/kristof-mattei/advent-of-code/pull/32) ([`0e7aa25`](https://github.com/kristof-mattei/advent-of-code/commit/0e7aa257aeeb56d3ca4701c243b7f42ae7110444))
+- Use the `tar` v8 option name `onEntry` by [Kristof Mattei](https://github.com/kristof-mattei) in [#33](https://github.com/kristof-mattei/advent-of-code/pull/33) ([`40cfd7c`](https://github.com/kristof-mattei/advent-of-code/commit/40cfd7c2c783c122271107bc5f8980681a2b1b47))
 ## [0.0.1] - 2026-12-03
 
 ### ⚠️ Breaking Changes
 
-- Rename `get_row_length` and `get_column_length` to `get_row_count` and `get_column_count` by [Kristof Mattei](https://github.com/kristof-mattei) ([`87d89fd`](https://github.com/kristof-mattei/advent-of-code/commit/87d89fd5a944dc9f3b61a50cf62a1f7715af1adf))
+- Rename `get_row_length` and `get_column_length` to `get_row_count` and `get_column_count` by [Kristof Mattei](https://github.com/kristof-mattei) in [#4](https://github.com/kristof-mattei/advent-of-code/pull/4) ([`87d89fd`](https://github.com/kristof-mattei/advent-of-code/commit/87d89fd5a944dc9f3b61a50cf62a1f7715af1adf))
 
 ### 🐛 Bug Fixes
 
@@ -125,12 +138,12 @@
 - Replace misspelled `rerun-if-changed-env` build script directives by [Kristof Mattei](https://github.com/kristof-mattei) ([`e23e057`](https://github.com/kristof-mattei/advent-of-code/commit/e23e057297597154b6281adcc4e399ac428df530))
 - Use a comma instead of a dash in the startup header by [Kristof Mattei](https://github.com/kristof-mattei) ([`f762952`](https://github.com/kristof-mattei/advent-of-code/commit/f762952fdafa00f0a09d3e4f27b954da439436c0))
 - Clear actionlint exceptions by [Kristof Mattei](https://github.com/kristof-mattei) ([`8096d68`](https://github.com/kristof-mattei/advent-of-code/commit/8096d686465dc00cb4c7f2fa47455d616afbe1cf))
-- `PartialOrd` operand order, XY grid iteration, empty and zero-width grids, and `InfiniteRow` column wrapping by [Kristof Mattei](https://github.com/kristof-mattei) ([`52fce87`](https://github.com/kristof-mattei/advent-of-code/commit/52fce87f6253ddd0d6c4c354ff22c2a139b95d84))
+- `PartialOrd` operand order, XY grid iteration, empty and zero-width grids, and `InfiniteRow` column wrapping by [Kristof Mattei](https://github.com/kristof-mattei) in [#1](https://github.com/kristof-mattei/advent-of-code/pull/1) ([`52fce87`](https://github.com/kristof-mattei/advent-of-code/commit/52fce87f6253ddd0d6c4c354ff22c2a139b95d84))
 
 ### 📚 Documentation
 
 - Rewrite narrating and hard-wrapped comments by [Kristof Mattei](https://github.com/kristof-mattei) ([`4c4488c`](https://github.com/kristof-mattei/advent-of-code/commit/4c4488c9bd01ee491a771f582c493fcae855204b))
-- Document the iteration order of the `GridIter` iterators by [Kristof Mattei](https://github.com/kristof-mattei) ([`94f754e`](https://github.com/kristof-mattei/advent-of-code/commit/94f754eb08ef6c32b6e69de87195c13559e19821))
+- Document the iteration order of the `GridIter` iterators by [Kristof Mattei](https://github.com/kristof-mattei) in [#3](https://github.com/kristof-mattei/advent-of-code/pull/3) ([`94f754e`](https://github.com/kristof-mattei/advent-of-code/commit/94f754eb08ef6c32b6e69de87195c13559e19821))
 
 ### ⚡ Performance
 
@@ -639,7 +652,7 @@
 - Run the setup steps of `deb-build` and `publish-crate` in parallel by [Kristof Mattei](https://github.com/kristof-mattei) ([`10d5fb5`](https://github.com/kristof-mattei/advent-of-code/commit/10d5fb5bbe56911aea704d8fec285f2ce5d49b74))
 - Lock actions by [Kristof Mattei](https://github.com/kristof-mattei) ([`c1b5320`](https://github.com/kristof-mattei/advent-of-code/commit/c1b53203d6d5f90e004b49b5172f674409d0b7f0))
 - Reword the `artipacked` ignore and zizmor token comments by [Kristof Mattei](https://github.com/kristof-mattei) ([`23ec59d`](https://github.com/kristof-mattei/advent-of-code/commit/23ec59d54df5c7b9ff49dd4f4233803427b94d71))
-- Add topics by [Kristof Mattei](https://github.com/kristof-mattei) ([`beae21a`](https://github.com/kristof-mattei/advent-of-code/commit/beae21a6aa8597e7556d7d8d78684e55919d549e))
+- Add topics by [Kristof Mattei](https://github.com/kristof-mattei) in [#6](https://github.com/kristof-mattei/advent-of-code/pull/6) ([`beae21a`](https://github.com/kristof-mattei/advent-of-code/commit/beae21a6aa8597e7556d7d8d78684e55919d549e))
 
 ### ◀️ Revert
 
