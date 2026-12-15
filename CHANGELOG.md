@@ -1,4 +1,9 @@
 <!-- header goes here -->
+## [0.0.3](https://github.com/kristof-mattei/advent-of-code/compare/v0.0.2..v0.0.3) - 2026-12-15
+
+### 🐛 Bug Fixes
+
+- Await holding invalid tracing types by [Kristof Mattei](https://github.com/kristof-mattei) in [#46](https://github.com/kristof-mattei/advent-of-code/pull/46) ([`9117bbc`](https://github.com/kristof-mattei/advent-of-code/commit/9117bbc5dd38f6a5fedb71d8cef033dd3aad7cc3))
 ## [0.0.2](https://github.com/kristof-mattei/advent-of-code/compare/v0.0.1..v0.0.2) - 2026-12-10
 
 ### 🐛 Bug Fixes
