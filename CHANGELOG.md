@@ -1,4 +1,9 @@
 <!-- header goes here -->
+## [0.0.4](https://github.com/kristof-mattei/advent-of-code/compare/v0.0.3..v0.0.4) - 2026-12-16
+
+### ⚙️ Miscellaneous Tasks
+
+- Replace "hold" with "contain" in the workflow comments by [Kristof Mattei](https://github.com/kristof-mattei) in [#48](https://github.com/kristof-mattei/advent-of-code/pull/48) ([`d255ec6`](https://github.com/kristof-mattei/advent-of-code/commit/d255ec67af6e62c325332945f8bf755da4f6a469))
 ## [0.0.3](https://github.com/kristof-mattei/advent-of-code/compare/v0.0.2..v0.0.3) - 2026-12-15
 
 ### 🐛 Bug Fixes
